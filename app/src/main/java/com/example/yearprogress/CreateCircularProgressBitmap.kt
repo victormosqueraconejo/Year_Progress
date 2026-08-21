@@ -31,6 +31,7 @@ fun CreateCircularProgressBitmap (
         style = Paint.Style.STROKE
         strokeWidth = strokePx
         color = progressColor
+
         strokeCap = Paint.Cap.ROUND
     }
 
