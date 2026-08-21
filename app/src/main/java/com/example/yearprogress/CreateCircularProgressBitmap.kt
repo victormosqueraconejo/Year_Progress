@@ -23,6 +23,7 @@ fun CreateCircularProgressBitmap (
         color = trackColor
         strokeCap = Paint.Cap.ROUND
 
+
     }
 
 
