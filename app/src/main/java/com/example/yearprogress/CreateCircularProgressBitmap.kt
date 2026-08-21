@@ -30,7 +30,7 @@ fun CreateCircularProgressBitmap (
     val paintProgress = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = strokePx
-        
+
         color = progressColor
 
         strokeCap = Paint.Cap.ROUND
@@ -39,6 +39,7 @@ fun CreateCircularProgressBitmap (
 
     val pad = strokePx / 2f + 2f
     val rect = RectF( pad, pad, sizePx - pad , sizePx - pad)
+
 
 
     canvas.drawArc(rect, 0f, 360f, false, paintTrack)
