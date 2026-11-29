@@ -3,24 +3,32 @@ package com.example.yearprogress.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.yearprogress.repository.WidgetSelecionRepository
+import com.example.yearprogress.repository.WidgetSelectionRepository
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 class WidgetSelectionViewModel(
-    private val repo : WidgetSelecionRepository
+    private val repository: WidgetSelectionRepository,
+    private val onVariantUpdated: suspend () -> Unit = {}
 ) : ViewModel() {
 
-    val selectionVariant = repo.selectedVariantFlow
+    val selectionVariant: Flow<Int> = repository.selectedVariantFlow
 
-    suspend fun selectVariant( id : Int) {
-        repo.setSelectedVariant(id)
+    fun selectVariant(id: Int) {
+        viewModelScope.launch {
+            repository.setSelectedVariant(id)
+            onVariantUpdated()
+        }
     }
 
-    class Factory(private val repo: WidgetSelecionRepository) : ViewModelProvider.Factory {
+    class Factory(
+        private val repository: WidgetSelectionRepository,
+        private val onVariantUpdated: suspend () -> Unit = {}
+    ) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             if (modelClass.isAssignableFrom(WidgetSelectionViewModel::class.java)) {
                 @Suppress("UNCHECKED_CAST")
-                return WidgetSelectionViewModel(repo) as T
+                return WidgetSelectionViewModel(repository, onVariantUpdated) as T
             }
             throw IllegalArgumentException("Unknown ViewModel class")
         }

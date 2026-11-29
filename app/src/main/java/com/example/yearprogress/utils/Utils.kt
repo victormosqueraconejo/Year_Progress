@@ -2,39 +2,34 @@ package com.example.yearprogress.utils
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Color
 import androidx.datastore.preferences.preferencesDataStore
-import com.example.yearprogress.CreateCircularProgressBitmap
+import com.example.yearprogress.createCircularProgressBitmap
 
 object Utils {
 
-
     val Context.dataStore by preferencesDataStore(name = "setting")
 
+    private const val CIRCULAR_BITMAP_SIZE_PX = 220
+    private const val CIRCULAR_STROKE_PX = 18f
 
     fun getCircularTrackMaskBitmap(): Bitmap {
-        return CreateCircularProgressBitmap(
-            sizePx = 220,
+        return createCircularProgressBitmap(
+            sizePx = CIRCULAR_BITMAP_SIZE_PX,
             progress = 1f,
-            trackColor = android.graphics.Color.WHITE,
-            progressColor = android.graphics.Color.TRANSPARENT,
-            strokePx = 18f
+            trackColor = Color.WHITE,
+            progressColor = Color.TRANSPARENT,
+            strokePx = CIRCULAR_STROKE_PX
         )
     }
 
     fun getCircularProgressMaskBitmap(progress: Float): Bitmap {
-        return CreateCircularProgressBitmap(
-            sizePx = 220,
+        return createCircularProgressBitmap(
+            sizePx = CIRCULAR_BITMAP_SIZE_PX,
             progress = progress,
-            trackColor = android.graphics.Color.TRANSPARENT,
-            progressColor = android.graphics.Color.WHITE,
-            strokePx = 18f
+            trackColor = Color.TRANSPARENT,
+            progressColor = Color.WHITE,
+            strokePx = CIRCULAR_STROKE_PX
         )
     }
-
-    fun formatPorcentaje(number : Float) : String {
-        return String.format("%.2f", number)
-    }
-
-
-
 }

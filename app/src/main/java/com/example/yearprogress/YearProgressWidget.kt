@@ -1,51 +1,54 @@
 package com.example.yearprogress
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.datastore.preferences.core.intPreferencesKey
+import android.widget.RemoteViews
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.glance.GlanceId
+import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
-import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.glance.material3.ColorProviders
-import androidx.glance.GlanceTheme
-import com.example.yearprogress.ui.theme.DarkColorScheme
 import com.example.yearprogress.components.CircularProgressVariant
 import com.example.yearprogress.components.ProgressBarVariant
-import com.example.yearprogress.utils.Utils.dataStore
+import com.example.yearprogress.repository.WidgetSelectionRepository
+import com.example.yearprogress.ui.theme.DarkColorScheme
+import com.example.yearprogress.ui.theme.LightColorScheme
 import com.example.yearprogress.utils.Utils.getCircularProgressMaskBitmap
 import com.example.yearprogress.utils.Utils.getCircularTrackMaskBitmap
-import kotlinx.coroutines.flow.first
-import java.time.LocalDate
-import java.time.Year
-
-
+import com.example.yearprogress.utils.YearProgressCalculator
 
 class YearProgressWidget : GlanceAppWidget() {
 
-
     override val sizeMode: SizeMode = SizeMode.Exact
 
-    @RequiresApi(Build.VERSION_CODES.O)
     override suspend fun provideGlance(
         context: Context,
         id: GlanceId
     ) {
-        val currentDay = LocalDate.now().dayOfYear
-        val maxDays = Year.now().length()
-        val progress = currentDay / maxDays.toFloat()
-        val porcentaje = (progress * 100)
+        val progressInfo = YearProgressCalculator.calculate()
+        val selectedVariant = WidgetSelectionRepository(context).getSelectedVariant()
 
-        val trackBitmap = getCircularTrackMaskBitmap()
-        val progressBitmap = getCircularProgressMaskBitmap(progress)
-        val KEY = intPreferencesKey("widget_variant")
+        // Decode bitmaps once before provideContent and only when circular variant is selected.
+        val trackBitmap = if (selectedVariant == WidgetSelectionRepository.VARIANT_CIRCULAR) {
+            getCircularTrackMaskBitmap()
+        } else {
+            null
+        }
+        val progressBitmap = if (selectedVariant == WidgetSelectionRepository.VARIANT_CIRCULAR) {
+            getCircularProgressMaskBitmap(progressInfo.progress)
+        } else {
+            null
+        }
 
-
-        val preferences = context.dataStore.data.first()
-        val selectVariant = preferences[KEY] ?: 1
-
+        val lightScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            dynamicLightColorScheme(context)
+        } else {
+            LightColorScheme
+        }
         val darkScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             dynamicDarkColorScheme(context)
         } else {
@@ -53,29 +56,37 @@ class YearProgressWidget : GlanceAppWidget() {
         }
 
         val glanceColorProviders = ColorProviders(
-            light = darkScheme,
+            light = lightScheme,
             dark = darkScheme
         )
 
         provideContent {
             GlanceTheme(colors = glanceColorProviders) {
-                if ( selectVariant == 1) {
-                    ProgressBarVariant(
-                        porcentaje = porcentaje,
-                        maxDays = maxDays,
-                        currentDay = currentDay
-                    )
-                }
-                else {
+                if (selectedVariant == WidgetSelectionRepository.VARIANT_CIRCULAR &&
+                    trackBitmap != null &&
+                    progressBitmap != null
+                ) {
                     CircularProgressVariant(
                         trackImage = trackBitmap,
                         progressImage = progressBitmap,
-                        porcentaje = porcentaje,
-                        currentDay = currentDay,
-                        maxDays = maxDays
+                        progressInfo = progressInfo
+                    )
+                } else {
+                    ProgressBarVariant(
+                        progressInfo = progressInfo
                     )
                 }
             }
         }
+    }
+
+    override fun onCompositionError(
+        context: Context,
+        glanceId: GlanceId,
+        appWidgetId: Int,
+        throwable: Throwable
+    ) {
+        val fallback = RemoteViews(context.packageName, R.layout.widget_error_fallback)
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, fallback)
     }
 }

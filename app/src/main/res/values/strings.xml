@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">Year Progress</string>
+    <string name="widget_description">Track the progress of the current year from your home screen.</string>
+    <string name="screen_title">Year Progress</string>
+    <string name="screen_subtitle">Choose your preferred widget style</string>
+    <string name="variant_bar_title">Bar (Variant 1)</string>
+    <string name="variant_circular_title">Circle (Variant 2)</string>
+    <string name="widget_perspective">TODAY\'S PERSPECTIVE</string>
+    <string name="widget_year_journey">Year Journey</string>
+    <string name="widget_days_remaining">%1$d days remaining</string>
+    <string name="widget_refresh">Refresh</string>
+    <string name="widget_error_fallback">Unable to load Year Progress widget. Tap refresh or open the app.</string>
+    <string name="pin_widget_button">Add widget to home screen</string>
+    <string name="pin_widget_requested">Widget placement requested</string>
+    <string name="pin_widget_unsupported">Your launcher does not support automatic pinning. Add the widget from your home screen.</string>
 </resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Year Progress</string>
+    <string name="widget_description">Sigue el progreso del año actual desde tu pantalla de inicio.</string>
+    <string name="screen_title">Progreso del Año</string>
+    <string name="screen_subtitle">Elige el estilo que prefieras para tu widget</string>
+    <string name="variant_bar_title">Barra (Variante 1)</string>
+    <string name="variant_circular_title">Círculo (Variante 2)</string>
+    <string name="widget_perspective">PERSPECTIVA DE HOY</string>
+    <string name="widget_year_journey">Progreso del año</string>
+    <string name="widget_days_remaining">%1$d días restantes</string>
+    <string name="widget_refresh">Actualizar</string>
+    <string name="widget_error_fallback">No se pudo cargar el widget. Abre la app para reintentar.</string>
+    <string name="pin_widget_button">Añadir widget a la pantalla de inicio</string>
+    <string name="pin_widget_requested">Solicitud para añadir el widget enviada</string>
+    <string name="pin_widget_unsupported">Tu launcher no permite fijar widgets automáticamente. Añádelo desde la pantalla de inicio.</string>
+</resources>

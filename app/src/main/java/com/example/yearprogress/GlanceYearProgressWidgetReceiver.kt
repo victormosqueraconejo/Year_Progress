@@ -1,11 +1,10 @@
 package com.example.yearprogress
 
-import android.appwidget.AppWidgetManager
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 
-class GlanceYearProgressWidgetReciever : GlanceAppWidgetReceiver() {
+class GlanceYearProgressWidgetReceiver : GlanceAppWidgetReceiver() {
 
     override val glanceAppWidget: GlanceAppWidget = YearProgressWidget()
 
@@ -14,8 +13,8 @@ class GlanceYearProgressWidgetReciever : GlanceAppWidgetReceiver() {
         WidgetUpdateScheduler.scheduleMidnightUpdate(context)
     }
 
-    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        super.onUpdate(context, appWidgetManager, appWidgetIds)
-        WidgetUpdateScheduler.scheduleMidnightUpdate(context)
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        WidgetUpdateScheduler.cancelScheduledUpdates(context)
     }
 }
